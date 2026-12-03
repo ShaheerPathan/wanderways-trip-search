@@ -5,6 +5,13 @@
 const fs = require('fs');
 const path = require('path');
 
+// Fixed seed: same seed -> same trips.json on every run (no Math.random)
+let seed = 42;
+function rand() {
+  seed = (seed * 1664525 + 1013904223) % 4294967296;
+  return seed / 4294967296;
+}
+
 const COUNT = Number(process.argv[2]) || 25;
 if (COUNT < 20 || COUNT > 30) {
   console.error('Count must be between 20 and 30');
@@ -27,12 +34,6 @@ const destinations = [
 ];
 const categories = ['Adventure', 'Beach', 'City Break', 'Culture', 'Nature'];
 
-// Seeded random so the same file is produced on every run
-let seed = 42;
-function rand() {
-  seed = (seed * 1664525 + 1013904223) % 4294967296;
-  return seed / 4294967296;
-}
 const pick = (arr) => arr[Math.floor(rand() * arr.length)];
 const between = (min, max) => Math.floor(rand() * (max - min + 1)) + min;
 
