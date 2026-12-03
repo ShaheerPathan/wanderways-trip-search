@@ -1,0 +1,12 @@
+{
+  "name": "wanderways-trip-search",
+  "version": "1.0.0",
+  "description": "WanderWays trip-search API serving generated sample trips (no real customer data).",
+  "main": "src/server.js",
+  "scripts": {
+    "generate": "node scripts/generate-trips.js",
+    "start": "node src/server.js"
+  },
+  "license": "MIT",
+  "private": true
+}
