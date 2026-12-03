@@ -47,7 +47,16 @@ Output:
 Wrote 25 sample trips to data/trips.json
 ```
 
-The generator uses a fixed random seed, so it produces the same file on every run.
+The generator uses a fixed random seed (`let seed = 42;` near the top of
+[`scripts/generate-trips.js`](scripts/generate-trips.js)) instead of `Math.random()`, so with the
+default count of 25 it produces exactly the same `data/trips.json` on every run. You can check this:
+
+```bash
+npm run generate
+git status --short data/trips.json   # prints nothing = file unchanged
+```
+
+Changing the count (for example `node scripts/generate-trips.js 30`) produces a different file.
 
 Each trip looks like this:
 
