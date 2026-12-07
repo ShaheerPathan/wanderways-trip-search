@@ -1,0 +1,50 @@
+# WanderWays trip-search stack: Node.js API + PostgreSQL.
+# Start everything with:  docker compose up --build
+#
+# Credentials below are local-development defaults for made-up sample data.
+# Override them with a .env file (git-ignored), e.g. POSTGRES_PASSWORD=something-else
+
+# Fixed project name so containers/volume are named wanderways-* whatever the folder is called.
+name: wanderways
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-wanderways}
+      POSTGRES_USER: ${POSTGRES_USER:-wanderways}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-wanderways_dev}
+    volumes:
+      # Named volume: data survives "docker compose down" (removed only with -v).
+      - pgdata:/var/lib/postgresql/data
+      # Seed script: Postgres runs *.sql in this folder once, when the volume is empty.
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # Healthy only once the seed has finished and the trips table answers.
+      test: ["CMD-SHELL", "psql -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\" -tAc 'SELECT 1 FROM trips LIMIT 1' | grep -q 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    # No host port: only the API talks to the database, over the Compose network.
+
+  api:
+    build: .
+    image: wanderways-api:latest
+    restart: unless-stopped
+    environment:
+      PORT: 3000
+      PGHOST: db
+      PGPORT: 5432
+      PGDATABASE: ${POSTGRES_DB:-wanderways}
+      PGUSER: ${POSTGRES_USER:-wanderways}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-wanderways_dev}
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
