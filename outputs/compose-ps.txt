@@ -1,0 +1,11 @@
+$ docker compose ps
+NAME               IMAGE                   COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+wanderways-api-1   wanderways-api:latest   "docker-entrypoint.s…"   api       12 seconds ago   Up 6 seconds (healthy)    0.0.0.0:3000->3000/tcp
+wanderways-db-1    postgres:17-alpine      "docker-entrypoint.s…"   db        12 seconds ago   Up 12 seconds (healthy)   5432/tcp
+
+$ docker volume ls --filter name=wanderways
+DRIVER    VOLUME NAME
+local     wanderways_pgdata
+
+$ docker compose exec api whoami
+node
