@@ -1,0 +1,41 @@
+$ docker compose ps
+NAME                 IMAGE                   COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+wanderways-api-1     wanderways-api:latest   "docker-entrypoint.s…"   api       47 seconds ago   Up 15 seconds (healthy)   3000/tcp
+wanderways-db-1      postgres:17-alpine      "docker-entrypoint.s…"   db        47 seconds ago   Up 46 seconds (healthy)   5432/tcp
+wanderways-nginx-1   nginx:1.27-alpine       "/docker-entrypoint.…"   nginx     47 seconds ago   Up 35 seconds (healthy)   0.0.0.0:8080->80/tcp
+
+$ docker inspect --format "{{.Name}}  status={{.State.Health.Status}}  failing_streak={{.State.Health.FailingStreak}}" wanderways-db-1 wanderways-api-1 wanderways-nginx-1
+/wanderways-db-1  status=healthy  failing_streak=0
+/wanderways-api-1  status=healthy  failing_streak=0
+/wanderways-nginx-1  status=healthy  failing_streak=0
+
+# What each health check tests (from docker-compose.yml):
+#   db    -> psql: SELECT 1 FROM trips LIMIT 1   (healthy only after the seed has loaded)
+#   api   -> GET http://localhost:3000/health    (200 only if the API can query PostgreSQL)
+#   nginx -> GET http://127.0.0.1/nginx-health   (Nginx is up and its config is loaded)
+
+# Same checks from the laptop, through the Nginx port:
+$ curl -s http://localhost:8080/nginx-health
+{"status":"ok","service":"nginx"}
+$ curl -s http://localhost:8080/health
+{"status":"ok","database":"up"}
+
+# Recent health-check runs recorded by Docker (up to the last 5 per service; exit=0 means healthy):
+$ docker inspect --format '{{range .State.Health.Log}}{{.End}} exit={{.ExitCode}}{{println}}{{end}}' wanderways-db-1
+2026-12-07 10:07:42.028639135 +0000 UTC exit=0
+2026-12-07 10:07:47.085509137 +0000 UTC exit=0
+2026-12-07 10:07:52.154162667 +0000 UTC exit=0
+2026-12-07 10:07:57.21571442 +0000 UTC exit=0
+2026-12-07 10:08:02.278844714 +0000 UTC exit=0
+$ docker inspect --format '{{range .State.Health.Log}}{{.End}} exit={{.ExitCode}}{{println}}{{end}}' wanderways-api-1
+2026-12-07 10:07:07.289814258 +0000 UTC exit=0
+2026-12-07 10:07:17.375089804 +0000 UTC exit=0
+2026-12-07 10:07:33.093184131 +0000 UTC exit=0
+2026-12-07 10:07:43.163488635 +0000 UTC exit=0
+2026-12-07 10:07:53.274523209 +0000 UTC exit=0
+$ docker inspect --format '{{range .State.Health.Log}}{{.End}} exit={{.ExitCode}}{{println}}{{end}}' wanderways-nginx-1
+2026-12-07 10:07:22.857401376 +0000 UTC exit=0
+2026-12-07 10:07:32.901734881 +0000 UTC exit=0
+2026-12-07 10:07:42.942114219 +0000 UTC exit=0
+2026-12-07 10:07:52.987522543 +0000 UTC exit=0
+2026-12-07 10:08:03.029284714 +0000 UTC exit=0

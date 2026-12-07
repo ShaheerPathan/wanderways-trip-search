@@ -1,0 +1,326 @@
+$ curl -i http://localhost:8080/trips
+# (through Nginx; headers as returned, JSON body pretty-printed for readability, content unchanged)
+HTTP/1.1 200 OK
+Server: nginx
+Date: Mon, 07 Dec 2026 10:07:43 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 5120
+Connection: keep-alive
+ETag: W/"1400-UbS53bjwryQx3Ivdc4KsDp1Rkps"
+
+[
+  {
+    "id": 1,
+    "title": "3-night Cape Town getaway",
+    "destination": "Cape Town",
+    "country": "South Africa",
+    "category": "Beach",
+    "startDate": "2027-06-23",
+    "endDate": "2027-06-26",
+    "nights": 3,
+    "priceUsd": 1030,
+    "seatsAvailable": 0
+  },
+  {
+    "id": 2,
+    "title": "4-night Bali getaway",
+    "destination": "Bali",
+    "country": "Indonesia",
+    "category": "Nature",
+    "startDate": "2027-09-21",
+    "endDate": "2027-09-25",
+    "nights": 4,
+    "priceUsd": 1990,
+    "seatsAvailable": 10
+  },
+  {
+    "id": 3,
+    "title": "11-night Hunza getaway",
+    "destination": "Hunza",
+    "country": "Pakistan",
+    "category": "Adventure",
+    "startDate": "2027-06-29",
+    "endDate": "2027-07-10",
+    "nights": 11,
+    "priceUsd": 1110,
+    "seatsAvailable": 19
+  },
+  {
+    "id": 4,
+    "title": "11-night Queenstown getaway",
+    "destination": "Queenstown",
+    "country": "New Zealand",
+    "category": "Adventure",
+    "startDate": "2027-06-15",
+    "endDate": "2027-06-26",
+    "nights": 11,
+    "priceUsd": 1860,
+    "seatsAvailable": 5
+  },
+  {
+    "id": 5,
+    "title": "11-night Queenstown getaway",
+    "destination": "Queenstown",
+    "country": "New Zealand",
+    "category": "Nature",
+    "startDate": "2027-02-16",
+    "endDate": "2027-02-27",
+    "nights": 11,
+    "priceUsd": 1710,
+    "seatsAvailable": 1
+  },
+  {
+    "id": 6,
+    "title": "8-night Lisbon getaway",
+    "destination": "Lisbon",
+    "country": "Portugal",
+    "category": "Nature",
+    "startDate": "2027-09-07",
+    "endDate": "2027-09-15",
+    "nights": 8,
+    "priceUsd": 1930,
+    "seatsAvailable": 7
+  },
+  {
+    "id": 7,
+    "title": "9-night Hunza getaway",
+    "destination": "Hunza",
+    "country": "Pakistan",
+    "category": "Culture",
+    "startDate": "2027-08-03",
+    "endDate": "2027-08-12",
+    "nights": 9,
+    "priceUsd": 2540,
+    "seatsAvailable": 9
+  },
+  {
+    "id": 8,
+    "title": "4-night Kyoto getaway",
+    "destination": "Kyoto",
+    "country": "Japan",
+    "category": "Adventure",
+    "startDate": "2027-05-15",
+    "endDate": "2027-05-19",
+    "nights": 4,
+    "priceUsd": 1840,
+    "seatsAvailable": 12
+  },
+  {
+    "id": 9,
+    "title": "6-night Cusco getaway",
+    "destination": "Cusco",
+    "country": "Peru",
+    "category": "Beach",
+    "startDate": "2027-03-06",
+    "endDate": "2027-03-12",
+    "nights": 6,
+    "priceUsd": 560,
+    "seatsAvailable": 5
+  },
+  {
+    "id": 10,
+    "title": "11-night Reykjavik getaway",
+    "destination": "Reykjavik",
+    "country": "Iceland",
+    "category": "Adventure",
+    "startDate": "2027-10-15",
+    "endDate": "2027-10-26",
+    "nights": 11,
+    "priceUsd": 2460,
+    "seatsAvailable": 12
+  },
+  {
+    "id": 11,
+    "title": "6-night Reykjavik getaway",
+    "destination": "Reykjavik",
+    "country": "Iceland",
+    "category": "Nature",
+    "startDate": "2027-02-08",
+    "endDate": "2027-02-14",
+    "nights": 6,
+    "priceUsd": 710,
+    "seatsAvailable": 19
+  },
+  {
+    "id": 12,
+    "title": "7-night Cusco getaway",
+    "destination": "Cusco",
+    "country": "Peru",
+    "category": "Beach",
+    "startDate": "2027-08-02",
+    "endDate": "2027-08-09",
+    "nights": 7,
+    "priceUsd": 820,
+    "seatsAvailable": 10
+  },
+  {
+    "id": 13,
+    "title": "5-night Kyoto getaway",
+    "destination": "Kyoto",
+    "country": "Japan",
+    "category": "Culture",
+    "startDate": "2027-07-01",
+    "endDate": "2027-07-06",
+    "nights": 5,
+    "priceUsd": 1400,
+    "seatsAvailable": 4
+  },
+  {
+    "id": 14,
+    "title": "9-night Istanbul getaway",
+    "destination": "Istanbul",
+    "country": "Turkey",
+    "category": "Nature",
+    "startDate": "2027-09-23",
+    "endDate": "2027-10-02",
+    "nights": 9,
+    "priceUsd": 1990,
+    "seatsAvailable": 17
+  },
+  {
+    "id": 15,
+    "title": "4-night Reykjavik getaway",
+    "destination": "Reykjavik",
+    "country": "Iceland",
+    "category": "City Break",
+    "startDate": "2027-02-08",
+    "endDate": "2027-02-12",
+    "nights": 4,
+    "priceUsd": 1640,
+    "seatsAvailable": 20
+  },
+  {
+    "id": 16,
+    "title": "10-night Bali getaway",
+    "destination": "Bali",
+    "country": "Indonesia",
+    "category": "Adventure",
+    "startDate": "2027-05-10",
+    "endDate": "2027-05-20",
+    "nights": 10,
+    "priceUsd": 900,
+    "seatsAvailable": 17
+  },
+  {
+    "id": 17,
+    "title": "10-night Queenstown getaway",
+    "destination": "Queenstown",
+    "country": "New Zealand",
+    "category": "Beach",
+    "startDate": "2027-02-20",
+    "endDate": "2027-03-02",
+    "nights": 10,
+    "priceUsd": 1300,
+    "seatsAvailable": 10
+  },
+  {
+    "id": 18,
+    "title": "12-night Rome getaway",
+    "destination": "Rome",
+    "country": "Italy",
+    "category": "Beach",
+    "startDate": "2027-03-01",
+    "endDate": "2027-03-13",
+    "nights": 12,
+    "priceUsd": 1870,
+    "seatsAvailable": 5
+  },
+  {
+    "id": 19,
+    "title": "3-night Reykjavik getaway",
+    "destination": "Reykjavik",
+    "country": "Iceland",
+    "category": "Beach",
+    "startDate": "2027-07-15",
+    "endDate": "2027-07-18",
+    "nights": 3,
+    "priceUsd": 1230,
+    "seatsAvailable": 5
+  },
+  {
+    "id": 20,
+    "title": "10-night Hunza getaway",
+    "destination": "Hunza",
+    "country": "Pakistan",
+    "category": "Culture",
+    "startDate": "2027-06-16",
+    "endDate": "2027-06-26",
+    "nights": 10,
+    "priceUsd": 1200,
+    "seatsAvailable": 7
+  },
+  {
+    "id": 21,
+    "title": "12-night Bali getaway",
+    "destination": "Bali",
+    "country": "Indonesia",
+    "category": "Nature",
+    "startDate": "2027-03-12",
+    "endDate": "2027-03-24",
+    "nights": 12,
+    "priceUsd": 2670,
+    "seatsAvailable": 11
+  },
+  {
+    "id": 22,
+    "title": "3-night Queenstown getaway",
+    "destination": "Queenstown",
+    "country": "New Zealand",
+    "category": "City Break",
+    "startDate": "2027-03-18",
+    "endDate": "2027-03-21",
+    "nights": 3,
+    "priceUsd": 1280,
+    "seatsAvailable": 19
+  },
+  {
+    "id": 23,
+    "title": "10-night Queenstown getaway",
+    "destination": "Queenstown",
+    "country": "New Zealand",
+    "category": "Beach",
+    "startDate": "2027-09-03",
+    "endDate": "2027-09-13",
+    "nights": 10,
+    "priceUsd": 1800,
+    "seatsAvailable": 14
+  },
+  {
+    "id": 24,
+    "title": "6-night Lisbon getaway",
+    "destination": "Lisbon",
+    "country": "Portugal",
+    "category": "Culture",
+    "startDate": "2027-05-19",
+    "endDate": "2027-05-25",
+    "nights": 6,
+    "priceUsd": 2310,
+    "seatsAvailable": 0
+  },
+  {
+    "id": 25,
+    "title": "6-night Dubai getaway",
+    "destination": "Dubai",
+    "country": "United Arab Emirates",
+    "category": "Culture",
+    "startDate": "2027-07-14",
+    "endDate": "2027-07-20",
+    "nights": 6,
+    "priceUsd": 1410,
+    "seatsAvailable": 5
+  }
+]
+
+$ curl -i http://localhost:8080/does-not-exist
+HTTP/1.1 404 Not Found
+Server: nginx
+Date: Mon, 07 Dec 2026 10:07:43 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 21
+Connection: keep-alive
+ETag: W/"15-bm7tJgu8FHlq5QU+Y6gDxOGPfRc"
+
+{"error":"Not found"}
+
+$ curl -s -m 3 http://localhost:3000/trips   # API port is not published any more
+curl: exit code 7 (connection refused - the API is only reachable through Nginx)
