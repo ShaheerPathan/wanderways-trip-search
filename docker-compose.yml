@@ -1,5 +1,6 @@
-# WanderWays trip-search stack: Node.js API + PostgreSQL.
-# Start everything with:  docker compose up --build
+# WanderWays trip-search stack: Nginx reverse proxy -> Node.js API -> PostgreSQL.
+# Start everything with:  docker compose up -d --build
+# Then open:              http://localhost:8080/trips
 #
 # Credentials below are local-development defaults for made-up sample data.
 # Override them with a .env file (git-ignored), e.g. POSTGRES_PASSWORD=something-else
@@ -40,10 +41,37 @@ services:
       PGDATABASE: ${POSTGRES_DB:-wanderways}
       PGUSER: ${POSTGRES_USER:-wanderways}
       PGPASSWORD: ${POSTGRES_PASSWORD:-wanderways_dev}
-    ports:
-      - "3000:3000"
+    # No host port any more: the API is reached only through Nginx.
+    expose:
+      - "3000"
+    healthcheck:
+      # GET /health returns 200 only when the API can query the database.
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
     depends_on:
       db:
+        condition: service_healthy
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      # The ONE port open on the laptop. Change the left side if 8080 is taken: NGINX_PORT=9090
+      - "${NGINX_PORT:-8080}:80"
+    healthcheck:
+      # Nginx answers /nginx-health itself, so this checks Nginx is up and its config loaded.
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/nginx-health"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    depends_on:
+      api:
         condition: service_healthy
 
 volumes:
