@@ -22,7 +22,7 @@ inside the Compose network. Why this setup, and what it gives up compared with a
 
 ## Demo
 
-**▶ Demo recording: _DEMO_LINK_ — replace with your video link before submitting_**
+**▶ Demo recording: https://www.loom.com/share/44de3d9eff894fd793eb390f335608f7**
 
 The recording follows [`scripts/demo.sh`](scripts/demo.sh): one `docker compose up`, all three services
 healthy, trips returned through the Nginx port `8080`, and port `3000` closed.
